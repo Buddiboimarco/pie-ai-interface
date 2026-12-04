@@ -7,34 +7,34 @@
 :root{--violet:#d94cff;--pink:#f3a0ff;--ink:#05020b;--muted:#bda6d1}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 30%,#18042a 0%,#090311 42%,#030207 80%)}
-main{width:min(100%,760px);margin:auto;position:relative;padding:calc(env(safe-area-inset-top) + 25px) 18px calc(112px + env(safe-area-inset-bottom))}
+main{width:min(100%,760px);margin:auto;position:relative;padding:calc(env(safe-area-inset-top) + 25px) 18px 18px}
 header{height:105px;position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;padding:12px 27px 0}
 .logo{font-size:clamp(42px,10vw,60px);font-weight:800;letter-spacing:.08em;line-height:.9;color:#e16aff;text-shadow:0 0 8px #d22cff,0 0 25px #8d20f6}
 .tagline{font-size:clamp(9px,2.5vw,13px);letter-spacing:.13em;margin-top:11px;color:#e9dff2;white-space:nowrap}
 .active{margin-top:0;border:1px solid #9d31d6;border-radius:30px;padding:12px 19px;font-size:12px;letter-spacing:.1em;box-shadow:0 0 18px #a52bff55;background:#0a0511}
 .active i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#00f477;box-shadow:0 0 12px #00ff84;margin-right:10px}
-.stage{height:clamp(440px,112vw,650px);position:relative;margin-top:-3px}
+.stage{height:clamp(390px,112vw,540px);position:relative;margin-top:-3px;overflow:hidden}
 #energy{width:100%;height:100%;display:block}
 .presence{position:relative;z-index:1;margin:-2px 8px 0;padding:0 23px 21px;border:1px solid #d24cff;border-radius:39px;background:linear-gradient(160deg,rgba(12,4,22,.96),rgba(5,2,11,.98));box-shadow:0 0 10px #c83cff,0 0 32px #941dff77,inset 0 0 30px #7e20c633}
 .presence-head{height:96px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #6e327f;padding:0 5px}
 .head-left{display:flex;align-items:center;gap:20px}.sound{font-size:33px;color:#e06aff;text-shadow:0 0 13px #d22cff;letter-spacing:1px}.presence-label{font-size:19px}.presence-label span{color:#bda9ce;font-weight:400}
 .chevron{width:59px;height:59px;border:1px solid #a934e9;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#fff;box-shadow:0 0 13px #a42aff}
-.welcome{display:grid;grid-template-columns:145px 1fr;align-items:center;gap:25px;padding:27px 0 30px}
+.welcome{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:18px;padding:27px 0 30px;min-width:0}
 .small-orb{width:137px;aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 45% 40%,#270544 0 39%,#13021f 58%,transparent 70%);filter:drop-shadow(0 0 15px #a21eff)}
 .small-orb:before{content:"";position:absolute;inset:12%;border-radius:50%;border:3px solid #ef9bff;box-shadow:0 0 8px #fff,0 0 18px #db36ff,0 0 34px #962cff,inset 0 0 19px #c43cff;animation:pulse 3.5s ease-in-out infinite}
 .small-orb:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #bd58ff;box-shadow:0 0 19px #a52cff;opacity:.8;animation:pulse 4.8s ease-in-out infinite reverse}
 @keyframes pulse{50%{transform:scale(1.07);opacity:.68}}
-.welcome h1{font-size:clamp(23px,5vw,35px);font-weight:500;margin:0 0 9px;white-space:nowrap}.heart{color:#d52cff;text-shadow:0 0 18px #d52cff}.welcome p{font-size:clamp(16px,3.7vw,24px);color:#bda8d1;margin:0;white-space:nowrap}
+.welcome h1{font-size:clamp(20px,5vw,32px);font-weight:500;margin:0 0 9px;white-space:normal;line-height:1.18}.heart{color:#d52cff;text-shadow:0 0 18px #d52cff}.welcome p{font-size:clamp(14px,3.7vw,22px);color:#bda8d1;margin:0;white-space:normal;line-height:1.35}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:0 0 30px}
 .tile{min-height:96px;border:1px solid #9d35d4;border-radius:29px;background:linear-gradient(135deg,rgba(30,9,48,.94),rgba(9,4,17,.98));box-shadow:0 0 12px #8f27bf55,inset 0 0 16px #8424a622;display:flex;align-items:center;gap:19px;padding:13px 20px;color:#fff;text-align:left}
 .tile .ico{font-size:34px;color:#df76ff;text-shadow:0 0 12px #c632ff;min-width:39px;text-align:center}.tile strong{display:block;font-size:17px;font-weight:500}.tile small{display:block;font-size:14px;color:#b9a2cc;margin-top:4px}
 .composer{display:flex;gap:13px;align-items:center}
 .ask{height:77px;flex:1;min-width:0;border:1px solid #d04aff;border-radius:45px;background:#08030f;box-shadow:0 0 12px #c039ff,inset 0 0 13px #8c1ebc44;color:#bd83d9;font-size:20px;padding:0 30px;outline:none}
 .mic{width:78px;height:78px;flex:none;border-radius:50%;border:1px solid #df64ff;background:#0b0314;color:#e8a0ff;font-size:34px;box-shadow:0 0 13px #dc43ff,inset 0 0 14px #9e27d966}
-nav{position:fixed;z-index:5;bottom:calc(7px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,590px);height:100px;display:flex;align-items:center;justify-content:space-around;background:linear-gradient(180deg,rgba(8,3,16,.1),rgba(8,3,16,.86));backdrop-filter:blur(9px)}
+nav{position:relative;z-index:5;width:100%;height:105px;margin:18px auto 0;display:flex;align-items:center;justify-content:space-around;background:linear-gradient(180deg,rgba(8,3,16,.1),rgba(8,3,16,.65));border-radius:28px 28px 0 0;padding-bottom:env(safe-area-inset-bottom)}
 nav a{color:#d5b8e8;text-decoration:none;text-align:center;font-size:14px;min-width:65px}nav span{width:62px;height:62px;margin:0 auto 6px;border:1px solid #7526a5;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#d66aff;text-shadow:0 0 10px #d34cff}
 nav a:first-child span{border-color:#e36aff;box-shadow:0 0 15px #d23cff, inset 0 0 13px #9c29d8}
-@media(max-width:390px){main{padding-left:12px;padding-right:12px}header{padding-left:18px;padding-right:18px}.presence{margin-left:2px;margin-right:2px;padding-left:17px;padding-right:17px}.presence-head{height:78px}.welcome{grid-template-columns:112px 1fr;gap:15px;padding:24px 0}.small-orb{width:108px}.welcome h1{font-size:22px}.welcome p{font-size:15px}.tile{padding:11px 12px;gap:10px;min-height:83px;border-radius:24px}.tile .ico{font-size:29px;min-width:30px}.tile strong{font-size:15px}.tile small{font-size:12px}.ask{height:66px;padding:0 22px;font-size:17px}.mic{width:68px;height:68px}.stage{height:clamp(430px,120vw,560px)}nav{height:88px}nav span{width:54px;height:54px;font-size:26px}}
+@media(max-width:430px){main{padding-left:12px;padding-right:12px}header{padding-left:12px;padding-right:12px}.tagline{letter-spacing:.09em;font-size:9px}.active{padding:11px 13px}.presence{margin-left:1px;margin-right:1px;padding-left:15px;padding-right:15px;border-radius:30px}.presence-head{height:76px}.head-left{gap:12px}.presence-label{font-size:16px}.chevron{width:48px;height:48px}.welcome{grid-template-columns:94px minmax(0,1fr);gap:12px;padding:22px 0}.small-orb{width:90px}.welcome h1{font-size:clamp(18px,5.4vw,22px)}.welcome p{font-size:14px}.tiles{gap:10px;margin-bottom:22px}.tile{padding:10px 9px;gap:8px;min-height:80px;border-radius:22px}.tile .ico{font-size:26px;min-width:27px}.tile strong{font-size:14px}.tile small{font-size:11px}.ask{height:62px;padding:0 17px;font-size:16px}.mic{width:62px;height:62px}.stage{height:clamp(365px,105vw,455px)}nav{height:90px;margin-top:12px}nav span{width:52px;height:52px;font-size:25px}nav a{font-size:12px}}
 </style>
 </head>
 <body><main>
@@ -56,38 +56,35 @@ nav a:first-child span{border-color:#e36aff;box-shadow:0 0 15px #d23cff, inset 0
 const c=document.getElementById('energy'),g=c.getContext('2d');let W,H,D;
 function resize(){D=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)}
 new ResizeObserver(resize).observe(c);resize();
-const tendrils=Array.from({length:22},(_,i)=>({a:i/22*Math.PI*2+(Math.random()-.5)*.25,p:Math.random()*6.28,v:.12+Math.random()*.2,len:.8+Math.random()*1.5,bend:(Math.random()-.5)*1.8,w:.55+Math.random()*1.2}));
-const stars=Array.from({length:95},()=>({x:Math.random(),y:Math.random(),r:.3+Math.random()*1.1,p:Math.random()*6.28}));
-function render(ms){const t=ms*.001;g.clearRect(0,0,W,H);g.save();g.globalCompositeOperation='lighter';
-const cx=W*.5,cy=H*.49,R=Math.min(W,H)*.175;
-// Deep purple atmospheric clouds around the core.
-for(let i=0;i<7;i++){const a=t*.035+i*2.4, x=cx+Math.cos(a)*R*(1.9+i*.18),y=cy+Math.sin(a*1.2)*R*1.4;const fog=g.createRadialGradient(x,y,1,x,y,R*(1.15+i*.05));fog.addColorStop(0,'rgba(115,25,220,.09)');fog.addColorStop(1,'rgba(70,10,130,0)');g.fillStyle=fog;g.fillRect(x-R*1.3,y-R*1.3,R*2.6,R*2.6)}
-// Tendrils flow in long, asymmetric S-curves. Each is attached to the orb rim.
-tendrils.forEach((s,i)=>{const a=s.a+Math.sin(t*s.v+s.p)*.19+Math.sin(t*.11+s.p)*.1,dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx;
-const reach=R*(1.1+s.len),sway=Math.sin(t*.24+s.p)*R*.42, curl=Math.sin(t*.19+s.p*1.7)*R*.68;
-const sx=cx+dx*R*.91,sy=cy+dy*R*.91;
-const c1x=cx+dx*R*1.55+px*(sway+curl*.25),c1y=cy+dy*R*1.55+py*(sway+curl*.25);
-const c2x=cx+dx*reach*.64+px*(curl+s.bend*R),c2y=cy+dy*reach*.64+py*(curl+s.bend*R);
-const ex=cx+dx*reach+px*(sway*.6+curl*.8),ey=cy+dy*reach+py*(sway*.6+curl*.8);
-const grad=g.createLinearGradient(sx,sy,ex,ey);grad.addColorStop(0,'rgba(255,211,255,.94)');grad.addColorStop(.18,'rgba(226,75,255,.8)');grad.addColorStop(.58,'rgba(148,34,255,.38)');grad.addColorStop(1,'rgba(115,30,220,0)');
-g.beginPath();g.moveTo(sx,sy);g.bezierCurveTo(c1x,c1y,c2x,c2y,ex,ey);g.strokeStyle=grad;g.lineWidth=s.w;g.shadowBlur=11;g.shadowColor='#bf35ff';g.stroke();
-// A faint companion filament gives the strands their translucent ribbon-like look.
-g.beginPath();g.moveTo(sx+px*3,sy+py*3);g.bezierCurveTo(c1x+px*5,c1y+py*5,c2x-px*4,c2y-py*4,ex,ey);g.strokeStyle='rgba(188,96,255,.19)';g.lineWidth=.65;g.stroke();
+// Organic, unevenly spaced ribbons: no radial spokes and no repeating path.
+const ribbons=Array.from({length:13},(_,i)=>({a:(i/13)*Math.PI*2+(Math.random()-.5)*.65,phase:Math.random()*6.28,rate:.08+Math.random()*.13,reach:.9+Math.random()*1.1,curve:(Math.random()-.5)*2.1,width:.7+Math.random()*1.2}));
+const stars=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:.35+Math.random()*.9,p:Math.random()*6.28}));
+function render(ms){const t=ms*.001;g.clearRect(0,0,W,H);const cx=W*.5,cy=H*.52,R=Math.min(W,H)*.205;
+// atmospheric violet haze
+let haze=g.createRadialGradient(cx,cy,R*.4,cx,cy,R*2.8);haze.addColorStop(0,'rgba(125,22,210,.20)');haze.addColorStop(.55,'rgba(68,12,130,.09)');haze.addColorStop(1,'rgba(15,2,30,0)');g.fillStyle=haze;g.fillRect(0,0,W,H);
+// tiny distant stars
+g.save();g.globalCompositeOperation='lighter';stars.forEach(s=>{let al=.18+.55*(.5+.5*Math.sin(t*.65+s.p));g.beginPath();g.arc(s.x*W,s.y*H,s.r,0,6.283);g.fillStyle='rgba(206,123,255,'+al+')';g.shadowBlur=7;g.shadowColor='#9b2bff';g.fill()});g.restore();
+// loose, elegant tendrils sweeping around the orb in broad S curves
+g.save();g.globalCompositeOperation='lighter';
+ribbons.forEach((r,i)=>{let ang=r.a+Math.sin(t*r.rate+r.phase)*.16,dx=Math.cos(ang),dy=Math.sin(ang),px=-dy,py=dx;
+let reach=R*(1.05+r.reach),wave=Math.sin(t*.18+r.phase)*R*.72,loop=Math.cos(t*.13+r.phase*1.4)*R*.48;
+let sx=cx+dx*R*.91,sy=cy+dy*R*.91;
+let c1x=cx+dx*R*1.7+px*(wave+loop),c1y=cy+dy*R*1.7+py*(wave+loop);
+let c2x=cx+dx*reach*.62+px*(loop+r.curve*R),c2y=cy+dy*reach*.62+py*(loop+r.curve*R);
+let ex=cx+dx*reach+px*(wave*.55-loop*.35),ey=cy+dy*reach+py*(wave*.55-loop*.35);
+let grad=g.createLinearGradient(sx,sy,ex,ey);grad.addColorStop(0,'rgba(255,204,255,.88)');grad.addColorStop(.18,'rgba(219,74,255,.72)');grad.addColorStop(.62,'rgba(142,45,255,.28)');grad.addColorStop(1,'rgba(110,24,210,0)');
+g.beginPath();g.moveTo(sx,sy);g.bezierCurveTo(c1x,c1y,c2x,c2y,ex,ey);g.strokeStyle=grad;g.lineWidth=r.width;g.shadowBlur=13;g.shadowColor='#bc35ff';g.stroke();
 });
-// Tiny floating points of light.
-stars.forEach(s=>{const x=s.x*W,y=s.y*H,alpha=.25+.55*(.5+.5*Math.sin(t*.8+s.p));g.beginPath();g.arc(x,y,s.r,0,Math.PI*2);g.fillStyle='rgba(222,117,255,'+alpha+')';g.shadowBlur=8;g.shadowColor='#a72cff';g.fill()});
-// Orb aura and dark plasma sphere.
-const aura=g.createRadialGradient(cx,cy,R*.65,cx,cy,R*2.6);aura.addColorStop(0,'rgba(187,51,255,.38)');aura.addColorStop(.35,'rgba(122,25,231,.18)');aura.addColorStop(1,'rgba(70,8,125,0)');g.fillStyle=aura;g.fillRect(cx-R*2.7,cy-R*2.7,R*5.4,R*5.4);
-const sphere=g.createRadialGradient(cx-R*.34,cy-R*.38,R*.04,cx,cy,R);
-sphere.addColorStop(0,'#5b1b9c');sphere.addColorStop(.28,'#31065e');sphere.addColorStop(.65,'#17052c');sphere.addColorStop(1,'#08020f');
-g.shadowBlur=38;g.shadowColor='#d44aff';g.beginPath();g.arc(cx,cy,R*.91,0,Math.PI*2);g.fillStyle=sphere;g.fill();
-// Moving violet plasma wisps visible inside the spherical surface.
-g.save();g.beginPath();g.arc(cx,cy,R*.88,0,Math.PI*2);g.clip();
-for(let i=0;i<13;i++){const a=t*(.12+(i%4)*.025)+i*2.399,rr=R*(.12+(i%5)*.12),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a*1.3)*rr;const cloud=g.createRadialGradient(x,y,1,x,y,R*.34);cloud.addColorStop(0,'rgba(205,91,255,.22)');cloud.addColorStop(1,'rgba(105,20,180,0)');g.fillStyle=cloud;g.fillRect(x-R*.35,y-R*.35,R*.7,R*.7)}
 g.restore();
-// Brilliant, almost white-violet rim.
-g.beginPath();g.arc(cx,cy,R*.91,0,Math.PI*2);g.strokeStyle='rgba(244,185,255,.95)';g.lineWidth=3;g.shadowBlur=27;g.shadowColor='#d33bff';g.stroke();
-g.beginPath();g.arc(cx,cy,R*.96,0,Math.PI*2);g.strokeStyle='rgba(167,55,255,.65)';g.lineWidth=1.4;g.stroke();
-g.restore();requestAnimationFrame(render)}
-requestAnimationFrame(render);
-</script></body></html>
+// draw the sphere in normal compositing so it stays dark, glassy and spherical
+let sphere=g.createRadialGradient(cx-R*.33,cy-R*.38,R*.025,cx,cy,R);
+sphere.addColorStop(0,'#4c187a');sphere.addColorStop(.28,'#260847');sphere.addColorStop(.67,'#10051f');sphere.addColorStop(1,'#05020b');
+g.save();g.shadowBlur=35;g.shadowColor='#a72aff';g.beginPath();g.arc(cx,cy,R*.91,0,Math.PI*2);g.fillStyle=sphere;g.fill();g.restore();
+// slow-moving plasma filaments inside the orb, clipped to its circular surface
+g.save();g.beginPath();g.arc(cx,cy,R*.89,0,Math.PI*2);g.clip();g.globalCompositeOperation='lighter';
+for(let i=0;i<8;i++){let a=t*(.09+i*.009)+i*2.4,rad=R*(.2+(i%3)*.17),x=cx+Math.cos(a)*rad,y=cy+Math.sin(a*1.3)*rad;g.beginPath();g.ellipse(x,y,R*.31,R*.075,a*.4,0,Math.PI*2);g.strokeStyle='rgba(168,67,255,.22)';g.lineWidth=3;g.shadowBlur=18;g.shadowColor='#9e35ff';g.stroke()}
+let glint=g.createRadialGradient(cx-R*.28,cy-R*.35,1,cx-R*.28,cy-R*.35,R*.55);glint.addColorStop(0,'rgba(196,123,255,.24)');glint.addColorStop(1,'rgba(110,30,190,0)');g.fillStyle=glint;g.fillRect(cx-R,cy-R,R*2,R*2);g.restore();
+// crisp luminous violet edge
+g.save();g.globalCompositeOperation='lighter';g.beginPath();g.arc(cx,cy,R*.91,0,Math.PI*2);g.strokeStyle='rgba(243,184,255,.96)';g.lineWidth=3;g.shadowBlur=24;g.shadowColor='#d23dff';g.stroke();g.beginPath();g.arc(cx,cy,R*.96,0,Math.PI*2);g.strokeStyle='rgba(153,53,255,.5)';g.lineWidth=1.3;g.stroke();g.restore();
+requestAnimationFrame(render)}
+requestAnimationFrame(render);</script></body></html>
