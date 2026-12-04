@@ -116,13 +116,25 @@ body:before{background:radial-gradient(ellipse at 50% 44%,rgba(117,35,220,.25),t
 }
 @media(max-height:700px){.emotion-panel{top:46%;}.response-panel{max-height:25%}.system-panel{top:34%}}
 
+
+/* Portrait-first emotion display */
+.scene{background:radial-gradient(ellipse at 50% 48%,rgba(115,20,180,.24),transparent 68%)}
+.portrait-frame{position:absolute;inset:55px 0 8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.emotion-portrait{display:block;width:min(76%,560px);height:100%;max-height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 24px #a83cff55);transition:opacity .22s ease}
+.portrait-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#e9caff;text-align:center;pointer-events:none}
+.portrait-placeholder strong{font-size:clamp(25px,5vw,42px);letter-spacing:.18em;text-shadow:0 0 18px #a832ff}
+.portrait-placeholder span{font:11px ui-monospace,monospace;color:#c18aff;letter-spacing:.08em}
+.placeholder-heart{font-size:46px;color:#ff8be8;text-shadow:0 0 22px #b832ff}
+.emotion-portrait[hidden],.portrait-placeholder[hidden]{display:none}
+.emotion-panel{max-height:55%;overflow:auto;scrollbar-width:thin}
+@media(max-width:600px){.portrait-frame{inset:45px 0 0}.emotion-portrait{width:72%;object-position:center bottom}.emotion-panel{max-height:52%;top:48%;width:42%}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top"><div class="top-left">SHYANN SYSTEMS</div><div class="brand">Shyann1.2<small>PERSONAL INTELLIGENCE</small></div></header>
 <button class="info" id="info" aria-label="System information">i</button>
-<div class="scene"><canvas id="holo"></canvas><div class="core-fallback" aria-hidden="true"><div class="core-aura"></div><div class="core-ring ring-one"></div><div class="core-ring ring-two"></div><div class="core-sphere"><div class="core-lat lat-one"></div><div class="core-lat lat-two"></div><div class="core-lon lon-one"></div><div class="core-lon lon-two"></div><div class="core-glint"></div></div><div class="core-particles"></div></div><div class="scanline"></div><div class="status" id="status">NEURAL INTERFACE · STANDBY</div>
+<div class="scene"><div class="status" id="status">SHYANN · NORMAL</div><div class="portrait-frame"><img id="emotionPortrait" class="emotion-portrait" src="images/emotions/normal.png" alt="Shyann — Normal expression"><div class="portrait-placeholder" id="portraitPlaceholder"><div class="placeholder-heart">♥</div><strong>SHYANN</strong><span>Her emotion portraits will appear here</span></div></div>
 <section class="response-panel" aria-live="polite" aria-label="Shyann response">
   <div class="response-head"><span class="response-dot"></span><span>SHYANN IS SPEAKING</span><span class="response-heart">♥</span></div>
   <div class="response-copy" id="responseText">Hey, boo… 💜 I'm Shyann. Your personal intelligence is online. What's on your mind?</div>
@@ -137,11 +149,12 @@ body:before{background:radial-gradient(ellipse at 50% 44%,rgba(117,35,220,.25),t
   <button type="button" data-mood="excited" data-label="Excited" class="emotion-button"><span>⭐</span> Excited</button>
   <button type="button" data-mood="focused" data-label="Serious" class="emotion-button"><span>💎</span> Serious</button>
   <button type="button" data-mood="playful" data-label="Playful" class="emotion-button"><span>🎮</span> Playful</button>
+  <button type="button" data-mood="confused" data-label="Confused" class="emotion-button"><span>🤔</span> Confused</button>
+  <button type="button" data-mood="angry" data-label="Angry" class="emotion-button"><span>😠</span> Angry</button>
+  <button type="button" data-mood="thinking" data-label="Thinking" class="emotion-button"><span>💭</span> Thinking</button>
 </aside>
 <aside class="system-panel"><div><i></i> Online</div><div>✧ Memory Active</div><div>ϟ Adaptive Learning</div><div>☁ Secure Link</div></aside>
-<div class="mood-dock" id="moodDock" aria-label="Hologram mood controls" hidden></div>
-<div class="readout">CORE TEMP&nbsp; 32.4°<br>NEURAL LINK&nbsp; 98.7%<br>DATA STREAM&nbsp; ACTIVE</div>
-<div class="readout right">SECURE LINK<br>ENCRYPTION ON<br>UPLINK READY</div></div>
+<div class="mood-dock" id="moodDock" aria-label="Emotion picture controls" hidden></div></div>
 <button class="help" id="help" aria-label="Help">?</button>
 <div class="toast" id="toast">SYSTEM READY</div>
 <div class="shyann-mark">Shyann<span>♥</span><small>PERSONAL INTELLIGENCE</small></div>
@@ -155,43 +168,66 @@ body:before{background:radial-gradient(ellipse at 50% 44%,rgba(117,35,220,.25),t
 </nav>
 </div>
 <script>
-(()=>{const canvas=document.getElementById('holo'),ctx=canvas.getContext('2d'),status=document.getElementById('status'),toast=document.getElementById('toast');let w=0,h=0,dpr=1,t0=0,listening=false,point=null; const palettes={calm:{c:['#c18cff','#7b2cff','#f2dfff'],shape:'sphere',emoji:'',size:1},happy:{c:['#ffe36e','#ffb52e','#fff4bb'],shape:'heart',emoji:'💛',size:1.12},curious:{c:['#62baff','#287bff','#d5eaff'],shape:'star',emoji:'🤔',size:1.02},focused:{c:['#b58cff','#7545ff','#e9dcff'],shape:'diamond',emoji:'',size:.92},excited:{c:['#ff75d5','#ed36a9','#ffe0f6'],shape:'burst',emoji:'🤩',size:1.2},alert:{c:['#ff695f','#e52e37','#ffe0dc'],shape:'shield',emoji:'⚠️',size:1.08},warm:{c:['#ffad72','#ff754f','#ffe4cc'],shape:'heart',emoji:'😊',size:1.04},love:{c:['#ff68c8','#c82dff','#ffe0f5'],shape:'heart',emoji:'💜',size:1.12},sad:{c:['#6caaff','#3159c7','#d9e7ff'],shape:'droplet',emoji:'😢',size:.94},playful:{c:['#7dff9c','#20c987','#dcffe7'],shape:'star',emoji:'😜',size:1.08},thinking:{c:['#8b9dff','#5365df','#e0e5ff'],shape:'orbit',emoji:'💭',size:1},confident:{c:['#65ffd2','#00b88b','#d5fff1'],shape:'shield',emoji:'😎',size:1.05}}; let mood='calm',customColor=null,coreShape='sphere',coreEmoji='',coreScale=1;
-const particles=Array.from({length:1800},()=>({a:Math.random()*Math.PI*2,r:.72+Math.random()*.34,y:(Math.random()-.5)*2,sp:.08+Math.random()*.35,size:.35+Math.random()*1.2,seed:Math.random()*9}));
-function resize(){dpr=Math.min(devicePixelRatio||1,2);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}new ResizeObserver(resize).observe(canvas);resize();
-function strokePath(points,color,width=1){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
-function draw(ms){const t=ms*.001;ctx.clearRect(0,0,w,h);const driftX=Math.sin(t*.19)*w*.075+Math.sin(t*.071)*w*.035,driftY=Math.cos(t*.16)*h*.045+Math.sin(t*.093)*h*.025,cx=w*.5+driftX,cy=h*.5+driftY,base=Math.min(w,h)*.29*coreScale,breath=1+Math.sin(t*.65)*.035+(mood==='excited'?.035:0),R=base*breath,pal=(palettes[mood]||palettes.calm).c;
-const bg=ctx.createRadialGradient(cx,cy,R*.1,cx,cy,R*2.3);bg.addColorStop(0,pal[0]+'25');bg.addColorStop(.45,pal[1]+'18');bg.addColorStop(1,'rgba(0,30,31,0)');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-ctx.save();ctx.translate(cx,cy);ctx.globalCompositeOperation='lighter';
-for(let j=0;j<5;j++){const r=R*(.46+j*.135),rot=t*(j%2?-.11:.075)+j*.7;ctx.save();ctx.rotate(rot);ctx.beginPath();ctx.ellipse(0,0,r,r*(.82+(j%2)*.08),0,0,Math.PI*2);ctx.strokeStyle=pal[0]+(j===2?'70':'40');ctx.lineWidth=j===2?3:1;ctx.shadowBlur=14;ctx.shadowColor=pal[0];ctx.stroke();ctx.restore()}
-for(let i=0;i<100;i++){const a=i/100*Math.PI*2+t*.025,inner=R*.72,outer=inner+(i%5===0?R*.085:R*.035);ctx.beginPath();ctx.moveTo(Math.cos(a)*inner,Math.sin(a)*inner);ctx.lineTo(Math.cos(a)*outer,Math.sin(a)*outer);ctx.strokeStyle=pal[0]+(i%5===0?'bb':'60');ctx.lineWidth=i%5===0?2:1;ctx.stroke()}
-const globe=R*.39;const shape=coreShape;ctx.save();ctx.translate(0,0);ctx.globalCompositeOperation='lighter';ctx.shadowBlur=20;ctx.shadowColor=pal[0];ctx.fillStyle=pal[1]+'22';ctx.strokeStyle=pal[2];ctx.lineWidth=2;
-function shapePath(radius,kind){ctx.beginPath();if(kind==='heart'){for(let i=0;i<=100;i++){const a=i/100*Math.PI*2,x=16*Math.pow(Math.sin(a),3),y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));const px=x/18*radius,py=y/18*radius;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.closePath()}else if(kind==='star'||kind==='burst'){const n=kind==='star'?5:12;for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,rr=radius*(i%2?(kind==='star'?.48:.72):1);const x=Math.cos(a)*rr,y=Math.sin(a)*rr;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath()}else if(kind==='diamond'){ctx.moveTo(0,-radius);ctx.lineTo(radius*.8,0);ctx.lineTo(0,radius);ctx.lineTo(-radius*.8,0);ctx.closePath()}else if(kind==='shield'){ctx.moveTo(0,-radius);ctx.quadraticCurveTo(radius*.85,-radius*.8,radius*.78,-radius*.1);ctx.quadraticCurveTo(radius*.65,radius*.68,0,radius);ctx.quadraticCurveTo(-radius*.65,radius*.68,-radius*.78,-radius*.1);ctx.quadraticCurveTo(-radius*.85,-radius*.8,0,-radius);ctx.closePath()}else if(kind==='droplet'){ctx.moveTo(0,-radius);ctx.bezierCurveTo(radius*.25,-radius*.35,radius,radius*.35,0,radius);ctx.bezierCurveTo(-radius,radius*.35,-radius*.25,-radius*.35,0,-radius);ctx.closePath()}else if(kind==='orbit'){ctx.ellipse(0,0,radius,radius*.64,t*.5,0,Math.PI*2)}else{ctx.arc(0,0,radius,0,Math.PI*2)}}
-const morph=1+.035*Math.sin(t*1.7);shapePath(globe*morph,shape);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-if(shape==='sphere'||shape==='orbit'){ctx.save();ctx.beginPath();ctx.arc(0,0,globe*.88,0,Math.PI*2);ctx.clip();for(let lat=-4;lat<=4;lat++){const y=lat/5*globe*.78,rx=Math.sqrt(Math.max(0,globe*globe*.78* .78-y*y));ctx.beginPath();ctx.ellipse(0,y,rx,Math.max(1,globe*.12),0,0,Math.PI*2);ctx.strokeStyle=pal[2]+'90';ctx.lineWidth=.8;ctx.stroke()}for(let lon=0;lon<10;lon++){const a=lon/10*Math.PI+t*.22;ctx.beginPath();ctx.ellipse(0,0,globe*.86*Math.abs(Math.cos(a)),globe*.86,0,0,Math.PI*2);ctx.strokeStyle=pal[2]+'99';ctx.lineWidth:.8;ctx.stroke()}ctx.restore()}
-if(coreEmoji){ctx.save();ctx.font=Math.round(globe*1.05)+'px "Apple Color Emoji","Segoe UI Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor=pal[0];ctx.shadowBlur=22;ctx.fillStyle=pal[2];ctx.fillText(coreEmoji,0,2);ctx.restore()}
-ctx.restore();
-for(const p of particles){p.a+=p.sp*.00055;const wave=1+.035*Math.sin(p.a*9+t*1.4+p.seed)+.018*Math.cos(p.a*17-t+p.seed),rr=R*p.r*wave,x=Math.cos(p.a)*rr,y=Math.sin(p.a)*rr*p.r*.97+p.y*R*.08;ctx.fillStyle=pal[0]+Math.round((.12+.45*(.5+.5*Math.sin(t*1.3+p.seed)))*255).toString(16).padStart(2,'0');ctx.fillRect(x,y,p.size,p.size)}
-for(let layer=0;layer<3;layer++){ctx.beginPath();for(let i=0;i<=300;i++){const a=i/300*Math.PI*2,n=1+.025*Math.sin(a*7+t*.7+layer)+.018*Math.sin(a*13-t*.48+layer*2),rr=R*(1.02+layer*.045)*n,x=Math.cos(a)*rr,y=Math.sin(a)*rr*.88;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath();ctx.strokeStyle=pal[0]+Math.round((.3-layer*.07)*255).toString(16).padStart(2,'0');ctx.lineWidth=1;ctx.shadowBlur=12;ctx.shadowColor=pal[0];ctx.stroke()}ctx.restore();
-for(let i=0;i<36;i++){const a=i/36*Math.PI*2+t*.012,r=R*1.48,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.9;ctx.fillStyle=pal[0]+'88';ctx.fillRect(x,y,1.2,1.2)}
-if(point){const tx=point.x*w,ty=point.y*h,fromX=cx,fromY=cy;ctx.save();ctx.strokeStyle=pal[0];ctx.fillStyle=pal[2];ctx.shadowBlur=14;ctx.shadowColor=pal[0];ctx.lineWidth=1.5;ctx.setLineDash([5,7]);ctx.beginPath();ctx.moveTo(fromX,fromY);ctx.lineTo(tx,ty);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(tx,ty,17+Math.sin(t*4)*3,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(tx-26,ty);ctx.lineTo(tx+26,ty);ctx.moveTo(tx,ty-26);ctx.lineTo(tx,ty+26);ctx.stroke();if(point.label){ctx.font='11px ui-monospace,monospace';const label=point.label.toUpperCase();ctx.fillText(label,Math.min(w-130,tx+24),Math.max(18,ty-22))}ctx.restore()}
-requestAnimationFrame(draw)}requestAnimationFrame(draw);
-window.PIE={setMood(name,options={}){const preset=palettes[name];if(preset){mood=name;coreShape=preset.shape;coreEmoji=preset.emoji;coreScale=preset.size;customColor=null;status.textContent='NEURAL INTERFACE · '+name.toUpperCase()}if(options.color){customColor=options.color;palettes.custom={c:[options.color,options.color,options.color],shape:options.shape||coreShape,emoji:options.emoji??coreEmoji,size:options.size||coreScale};mood='custom';status.textContent='NEURAL INTERFACE · CUSTOM'}if(options.shape)coreShape=options.shape;if(options.emoji!==undefined)coreEmoji=options.emoji;if(options.size)coreScale=Math.max(.55,Math.min(1.55,options.size));return !!preset||!!options.color||!!options.shape||options.emoji!==undefined},setAppearance(options={}){return this.setMood(mood,options)},pointAt(target){if(!target)return;point={x:Math.max(0,Math.min(1,Number(target.x)||0)),y:Math.max(0,Math.min(1,Number(target.y)||0)),label:target.label||''}},clearPoint(){point=null},getMood(){return mood}};window.addEventListener('pie:mood',e=>window.PIE.setMood(e.detail?.mood));window.addEventListener('pie:point',e=>window.PIE.pointAt(e.detail));window.addEventListener('pie:clear-point',()=>window.PIE.clearPoint());canvas.addEventListener('click',()=>{const names=Object.keys(palettes).filter(n=>n!=='custom'),idx=names.indexOf(mood);window.PIE.setMood(names[(idx+1)%names.length]);notify('VISUAL STATE · '+mood.toUpperCase())});
-function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>toast.classList.remove('show'),1800)}
-document.querySelectorAll('.mood-chip').forEach(b=>b.addEventListener('click',()=>{window.PIE.setMood(b.dataset.mood);document.querySelectorAll('.mood-chip').forEach(x=>x.classList.toggle('active',x===b));notify('HOLOGRAM MOOD · '+b.dataset.mood.toUpperCase())}));
-document.getElementById('mic').addEventListener('click',()=>{listening=!listening;document.getElementById('mic').classList.toggle('listening',listening);status.textContent=listening?'AUDIO INPUT · LISTENING':'NEURAL INTERFACE · STANDBY';notify(listening?'VOICE INPUT ACTIVE':'VOICE INPUT PAUSED')});
-document.querySelectorAll('.tool[data-action]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));b.classList.add('active');const a=b.dataset.action;status.textContent=a.toUpperCase()+' MODULE · READY';notify(a.toUpperCase()+' MODULE SELECTED')}));
+(()=>{
+const status=document.getElementById('status'),toast=document.getElementById('toast');
+const portrait=document.getElementById('emotionPortrait'),placeholder=document.getElementById('portraitPlaceholder');
+let mood='calm',listening=false;
+const moods={
+ calm:{label:'Normal',file:'normal.png',emoji:'💜'},
+ happy:{label:'Happy',file:'happy.png',emoji:'😊'},
+ love:{label:'Loving',file:'loving.png',emoji:'💕'},
+ sad:{label:'Sad',file:'sad.png',emoji:'💧'},
+ excited:{label:'Excited',file:'excited.png',emoji:'⭐'},
+ focused:{label:'Serious',file:'serious.png',emoji:'💎'},
+ playful:{label:'Playful',file:'playful.png',emoji:'🎮'},
+ confused:{label:'Confused',file:'confused.png',emoji:'🤔'},
+ angry:{label:'Angry',file:'angry.png',emoji:'😠'},
+ thinking:{label:'Thinking',file:'thinking.png',emoji:'💭'}
+};
+function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>toast.classList.remove('show'),1800)}
+function syncEmotion(){
+ const item=moods[mood]||moods.calm;
+ document.querySelectorAll('.emotion-button').forEach(button=>button.classList.toggle('active',button.dataset.mood===mood));
+ document.getElementById('replyMode').textContent='SHYANN · '+item.label.toUpperCase()+' '+item.emoji;
+ status.textContent='SHYANN · '+item.label.toUpperCase();
+ portrait.alt='Shyann — '+item.label+' expression';
+ portrait.src='images/emotions/'+item.file;
+}
+portrait.addEventListener('load',()=>{portrait.hidden=false;placeholder.hidden=true});
+portrait.addEventListener('error',()=>{portrait.hidden=true;placeholder.hidden=false});
+window.PIE={
+ setMood(name,options={}){if(moods[name]){mood=name;syncEmotion();return true}return false},
+ setAppearance(){return true},
+ getMood(){return mood},
+ pointAt(){},clearPoint(){}
+};
+window.ShyannUI={
+ reply(text,mode){if(mode&&moods[mode])mood=mode;document.getElementById('responseText').textContent=String(text??'');syncEmotion()},
+ setMode(mode){if(moods[mode])mood=mode;syncEmotion()},
+ getMode(){return mood}
+};
+window.addEventListener('pie:mood',event=>window.PIE.setMood(event.detail?.mood));
+window.addEventListener('shyann:reply',event=>window.ShyannUI.reply(event.detail?.text,event.detail?.mode));
+document.querySelectorAll('.emotion-button').forEach(button=>button.addEventListener('click',()=>{
+ window.PIE.setMood(button.dataset.mood);notify('SHYANN MODE · '+button.dataset.label.toUpperCase());
+}));
+document.getElementById('mic').addEventListener('click',()=>{
+ listening=!listening;document.getElementById('mic').classList.toggle('listening',listening);
+ status.textContent=listening?'VOICE INPUT · LISTENING':'SHYANN · '+moods[mood].label.toUpperCase();
+ notify(listening?'VOICE INPUT ACTIVE':'VOICE INPUT PAUSED');
+});
+document.querySelectorAll('.tool[data-action]').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.tool').forEach(item=>item.classList.remove('active'));button.classList.add('active');
+ status.textContent=button.dataset.action.toUpperCase()+' MODULE · READY';notify(button.dataset.action.toUpperCase()+' MODULE SELECTED');
+}));
 document.getElementById('info').addEventListener('click',()=>notify('SHYANN1.2 · PERSONAL INTELLIGENCE'));
-document.getElementById('help').addEventListener('click',()=>notify('SELECT A MODULE OR ACTIVATE VOICE INPUT'));
-
-const modeNames={calm:'NORMAL',happy:'HAPPY',love:'LOVING',sad:'SAD',excited:'EXCITED',focused:'SERIOUS',playful:'PLAYFUL'};
-function syncEmotion(){const label=modeNames[window.PIE.getMood()]||'NORMAL';document.querySelectorAll('.emotion-button').forEach(b=>b.classList.toggle('active',b.dataset.mood===window.PIE.getMood()));document.getElementById('replyMode').textContent='SHYANN · '+label+' '+({NORMAL:'💜',HAPPY:'😊',LOVING:'💕',SAD:'💧',EXCITED:'⭐',SERIOUS:'💎',PLAYFUL:'🎮'}[label]||'💜')}
-window.ShyannUI={reply(text,mode){if(mode&&modeNames[mode])window.PIE.setMood(mode);document.getElementById('responseText').textContent=String(text??'');syncEmotion()},setMode(mode){if(mode&&modeNames[mode])window.PIE.setMood(mode);syncEmotion()},getMode(){return window.PIE.getMood()}};
-window.addEventListener('shyann:reply',e=>window.ShyannUI.reply(e.detail?.text,e.detail?.mode));
-document.querySelectorAll('.emotion-button').forEach(b=>b.addEventListener('click',()=>{window.PIE.setMood(b.dataset.mood);syncEmotion();notify('SHYANN MODE · '+b.dataset.label.toUpperCase())}));
-document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput'),message=input.value.trim();if(!message)return;window.dispatchEvent(new CustomEvent('shyann:message',{detail:{text:message,mode:window.PIE.getMood()}}));input.value='';notify('MESSAGE READY FOR SHYANN')});
+document.getElementById('help').addEventListener('click',()=>notify('SELECT AN EMOTION OR ACTIVATE VOICE INPUT'));
+document.getElementById('chatForm').addEventListener('submit',event=>{
+ event.preventDefault();const input=document.getElementById('chatInput'),message=input.value.trim();if(!message)return;
+ window.dispatchEvent(new CustomEvent('shyann:message',{detail:{text:message,mode:mood}}));input.value='';notify('MESSAGE READY FOR SHYANN');
+});
 document.getElementById('sendMic').addEventListener('click',()=>document.getElementById('mic').click());
 syncEmotion();
-
 })();
 </script>
 </body></html>
