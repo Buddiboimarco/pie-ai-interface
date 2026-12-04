@@ -67,7 +67,7 @@ g.beginPath();g.arc(0,0,R*.23,0,Math.PI*2);g.strokeStyle='rgba(91,229,255,.28)';
 for(let i=0;i<bars.length;i++){let b=bars[i],v=.15+.85*Math.abs(Math.sin(t*1.1+i*.42)*Math.cos(t*.37+i*.11)),r1=R*.31,r2=r1+v*R*.22;line(Math.cos(b.a)*r1,Math.sin(b.a)*r1,Math.cos(b.a)*r2,Math.sin(b.a)*r2,'rgba(75,224,255,'+(.35+v*.55)+')',1.6)}
 g.font='10px monospace';g.fillStyle='rgba(133,235,255,.78)';g.textAlign='center';g.fillText('PIE NEURAL CORE',0,-R*.88);g.fillText('COGNITIVE SYSTEMS ACTIVE',0,R*.94);
 g.restore();
-particles.forEach(p=>{p.a+=p.s*.0015;let rr=R*(.7+p.r*.75),x=cx+Math.cos(p.a)*rr,y=cy+Math.sin(p.a)*rr*.85;g.beginPath();g.arc(x,y,p.z,0,6.283);g.fillStyle='rgba(91,225,255,'+(.22+.55*Math.abs(Math.sin(t+p.r*8))+')';g.shadowBlur=8;g.shadowColor='#14cfff';g.fill()});
+particles.forEach(p=>{p.a+=p.s*.0015;let rr=R*(.7+p.r*.75),x=cx+Math.cos(p.a)*rr,y=cy+Math.sin(p.a)*rr*.85;g.beginPath();g.arc(x,y,p.z,0,6.283);g.fillStyle='rgba(91,225,255,'+(.22+.55*Math.abs(Math.sin(t+p.r*8)))+')';g.shadowBlur=8;g.shadowColor='#14cfff';g.fill()});
 g.save();g.strokeStyle='rgba(54,204,240,.25)';g.lineWidth=1;for(let i=0;i<5;i++){let y=H*(.12+i*.18);line(12,y,W*.19,y,'rgba(54,204,240,.25)');line(W*.81,y,W-12,y,'rgba(54,204,240,.25)')}g.restore();
 requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></body></html>
