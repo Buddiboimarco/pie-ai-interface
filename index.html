@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#010707">
-<title>PIE · Personal Intelligence Engine</title>
+<meta name="theme-color" content="#090014">
+<title>Shyann1.2 · Personal Intelligence</title>
 <style>
-:root{--cyan:#39f4e4;--teal:#00b9b2;--ice:#c7fffa;--bg:#010707}
+:root{--cyan:#c18cff;--teal:#8a35ff;--ice:#f2dfff;--bg:#080012}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#010707;color:#c9fffb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 51%,rgba(0,95,86,.27),transparent 38%),radial-gradient(ellipse at 50% 60%,rgba(0,44,46,.26),transparent 70%);pointer-events:none}
@@ -58,18 +58,94 @@ body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse
 .toast{position:absolute;left:50%;bottom:125px;transform:translate(-50%,12px);padding:10px 16px;border:1px solid #168d85;border-radius:3px;background:#021716;color:#bffff8;font:11px ui-monospace,monospace;letter-spacing:.08em;opacity:0;transition:.25s;pointer-events:none;z-index:10;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:700px){.scene{max-width:760px;left:50%;right:auto;width:100%;transform:translateX(-50%)}.bottom{padding-left:max(0px,calc((100vw - 760px)/2));padding-right:max(0px,calc((100vw - 760px)/2))}.readout{left:calc(50% - 340px)}.readout.right{left:auto;right:calc(50% - 340px)}}
+
+/* Shyann1.2 cinematic violet interface */
+html,body{background:#080012;color:#f6eaff}
+body:before{background:radial-gradient(ellipse at 50% 44%,rgba(117,35,220,.25),transparent 42%),radial-gradient(ellipse at 50% 70%,rgba(49,0,89,.35),transparent 72%)}
+.app{background:linear-gradient(180deg,#080012 0%,#10001f 54%,#05000d 100%)}
+.top{border-color:#a54cff66;background:rgba(10,0,22,.82);box-shadow:0 1px 18px #a020ff33}
+.brand{font-size:19px;letter-spacing:.09em;color:#f2d9ff;text-shadow:0 0 14px #b34cff}
+.brand small{color:#c48bff;letter-spacing:.2em}
+.top-left{color:#c18aff}
+.info,.help{border-color:#b04cff;background:rgba(39,0,68,.72);color:#f0d5ff;box-shadow:0 0 18px #a020ff55}
+.scene{background:radial-gradient(ellipse at 50% 48%,rgba(115,20,180,.28),transparent 58%)}
+#holo{filter:hue-rotate(235deg) saturate(1.5)}
+.status{color:#e2b6ff;text-shadow:0 0 10px #bd55ff;top:65px}
+.readout{color:#c18aff}
+.mood-dock{display:none}
+.bottom{border-color:#b34cff;background:linear-gradient(180deg,rgba(37,0,59,.9),rgba(7,0,15,.98));box-shadow:0 -8px 28px #9c26ff33}
+.bottom:before{background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(201,126,255,.06) 4px)}
+.tool{color:#cf9aff;border-color:#a34bd433}
+.tool svg{filter:drop-shadow(0 0 6px #a632ff)}
+.tool.active{color:#ffe8ff;background:radial-gradient(ellipse at center,rgba(175,66,255,.25),transparent 72%)}
+.tool.active:after{background:#e6baff;box-shadow:0 0 9px #b832ff}
+.mic{border-color:#d17aff;background:radial-gradient(circle,#4b126b,#160022 72%);box-shadow:0 0 22px #a020ff77,inset 0 0 15px #d45bff55;color:#f5d7ff}
+.toast{border-color:#a64be8;background:#170022;color:#f3dfff}
+.response-panel{position:absolute;z-index:7;top:16px;right:16px;width:min(43%,340px);max-height:34%;overflow:auto;padding:15px 16px 12px;border:1px solid #d28aff;border-radius:24px 24px 24px 7px;background:linear-gradient(145deg,rgba(28,0,48,.94),rgba(9,0,22,.91));box-shadow:0 0 18px #a42bff88,inset 0 0 18px #a42bff24;color:#f7eaff}
+.response-head{display:flex;align-items:center;gap:7px;font:9px ui-monospace,monospace;letter-spacing:.13em;color:#d9aaff}
+.response-dot{width:7px;height:7px;border-radius:50%;background:#9dff9f;box-shadow:0 0 9px #9dff9f}
+.response-heart{margin-left:auto;color:#ff8ee8;font-size:15px}
+.response-copy{font-size:clamp(12px,2.2vw,16px);line-height:1.45;margin:10px 0 9px;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply-mode{display:inline-flex;padding:5px 9px;border:1px solid #bd68ff;border-radius:20px;background:#5b1a7c55;color:#e7c6ff;font:9px ui-monospace,monospace;letter-spacing:.08em}
+.emotion-panel{position:absolute;z-index:7;right:14px;top:43%;transform:translateY(-15%);width:min(39%,250px);padding:11px;border:1px solid #c36bff;border-radius:19px;background:rgba(16,0,30,.86);box-shadow:0 0 20px #a020ff66}
+.emotion-title{text-align:center;color:#f1d7ff;font-size:13px;margin:0 0 8px;text-shadow:0 0 8px #b33aff}
+.emotion-button{width:100%;height:35px;margin:3px 0;border:1px solid #8734c9;border-radius:22px;background:rgba(47,7,73,.78);color:#f5e8ff;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:12px;text-align:left;box-shadow:inset 0 0 10px #9b35ff1a}
+.emotion-button span{font-size:17px;width:23px;text-align:center}
+.emotion-button.active{border-color:#f1c1ff;background:linear-gradient(90deg,#7722a9aa,#30104e);box-shadow:0 0 13px #bb4cff99,inset 0 0 12px #b43aff44}
+.system-panel{position:absolute;z-index:6;left:14px;top:31%;padding:11px 13px;border:1px solid #a84bff;border-radius:16px;background:rgba(15,0,27,.78);box-shadow:0 0 16px #8e24d955;color:#e2c5ff;font:11px/2 ui-monospace,monospace}
+.system-panel div{white-space:nowrap}.system-panel i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7dff9a;box-shadow:0 0 9px #7dff9a;margin-right:6px}
+.chat-composer{position:absolute;z-index:9;left:7%;right:7%;bottom:119px;height:54px;display:flex;align-items:center;gap:10px;padding:5px 9px;border:1px solid #c46aff;border-radius:30px;background:rgba(13,0,28,.94);box-shadow:0 0 20px #9b27ff77,inset 0 0 15px #8f2aff33}
+.chat-composer input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:13px}
+.chat-composer input::placeholder{color:#c69add}
+.chat-symbol,.wave-button,.send-button{border:0;background:transparent;color:#dcaaff;font-size:21px;padding:5px}
+.send-button{width:34px;height:34px;border-radius:50%;background:#8d2bd2;color:white;box-shadow:0 0 12px #b84cff}
+.shyann-mark{position:absolute;z-index:6;right:13px;bottom:116px;color:#e9caff;font-size:20px;font-weight:800;font-style:italic;text-shadow:0 0 12px #a832ff}
+.shyann-mark span{color:#ff8be8;margin-left:3px}.shyann-mark small{display:block;font-size:7px;letter-spacing:.1em;text-align:right;font-style:normal;color:#c18aff}
+@media(max-width:600px){
+ .top-left{font-size:8px;left:10px}.brand{font-size:16px}.brand small{font-size:7px}
+ .scene{inset:52px 0 104px}.status{top:48px;font-size:8px}
+ .response-panel{top:10px;right:9px;width:48%;max-height:28%;padding:10px 11px;border-radius:18px 18px 18px 5px}
+ .response-head{font-size:7px}.response-copy{font-size:11px;line-height:1.35;margin:7px 0}.reply-mode{font-size:7px;padding:4px 7px}
+ .emotion-panel{right:8px;top:48%;width:42%;padding:7px;border-radius:14px}
+ .emotion-title{font-size:11px;margin-bottom:5px}.emotion-button{height:30px;font-size:10px;margin:2px 0;padding:0 8px;gap:6px}.emotion-button span{font-size:15px;width:18px}
+ .system-panel{left:8px;top:36%;padding:7px 9px;font-size:8px;line-height:1.8}
+ .chat-composer{left:4%;right:4%;bottom:119px;height:48px;gap:5px;padding:4px 7px}
+ .chat-composer input{font-size:11px}.chat-symbol,.wave-button,.send-button{font-size:17px;padding:3px}
+ .shyann-mark{font-size:15px;right:9px;bottom:116px}.shyann-mark small{font-size:6px}
+ .readout{display:none}
+}
+@media(max-height:700px){.emotion-panel{top:46%;}.response-panel{max-height:25%}.system-panel{top:34%}}
+
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="top-left">PIE SYSTEMS</div><div class="brand">PIE<small>PERSONAL INTELLIGENCE ENGINE</small></div></header>
+<header class="top"><div class="top-left">SHYANN SYSTEMS</div><div class="brand">Shyann1.2<small>PERSONAL INTELLIGENCE</small></div></header>
 <button class="info" id="info" aria-label="System information">i</button>
 <div class="scene"><canvas id="holo"></canvas><div class="core-fallback" aria-hidden="true"><div class="core-aura"></div><div class="core-ring ring-one"></div><div class="core-ring ring-two"></div><div class="core-sphere"><div class="core-lat lat-one"></div><div class="core-lat lat-two"></div><div class="core-lon lon-one"></div><div class="core-lon lon-two"></div><div class="core-glint"></div></div><div class="core-particles"></div></div><div class="scanline"></div><div class="status" id="status">NEURAL INTERFACE · STANDBY</div>
-<div class="mood-dock" id="moodDock" aria-label="Hologram mood controls"><button type="button" data-mood="calm" class="mood-chip active">Calm</button><button type="button" data-mood="happy" class="mood-chip">😊 Happy</button><button type="button" data-mood="curious" class="mood-chip">🤔 Curious</button><button type="button" data-mood="focused" class="mood-chip">Focused</button><button type="button" data-mood="excited" class="mood-chip">🤩 Excited</button><button type="button" data-mood="alert" class="mood-chip">⚠️ Alert</button><button type="button" data-mood="warm" class="mood-chip">😊 Warm</button><button type="button" data-mood="love" class="mood-chip">💜 Love</button><button type="button" data-mood="sad" class="mood-chip">😢 Sad</button><button type="button" data-mood="playful" class="mood-chip">😜 Playful</button><button type="button" data-mood="thinking" class="mood-chip">💭 Thinking</button><button type="button" data-mood="confident" class="mood-chip">😎 Confident</button></div>
+<section class="response-panel" aria-live="polite" aria-label="Shyann response">
+  <div class="response-head"><span class="response-dot"></span><span>SHYANN IS SPEAKING</span><span class="response-heart">♥</span></div>
+  <div class="response-copy" id="responseText">Hey, boo… 💜 I'm Shyann. Your personal intelligence is online. What's on your mind?</div>
+  <div class="reply-mode" id="replyMode">SHYANN · NORMAL 💜</div>
+</section>
+<aside class="emotion-panel" aria-label="Emotion Mode">
+  <div class="emotion-title">Emotion Mode</div>
+  <button type="button" data-mood="calm" data-label="Normal" class="emotion-button active"><span>💜</span> Normal</button>
+  <button type="button" data-mood="happy" data-label="Happy" class="emotion-button"><span>😊</span> Happy</button>
+  <button type="button" data-mood="love" data-label="Loving" class="emotion-button"><span>💕</span> Loving</button>
+  <button type="button" data-mood="sad" data-label="Sad" class="emotion-button"><span>💧</span> Sad</button>
+  <button type="button" data-mood="excited" data-label="Excited" class="emotion-button"><span>⭐</span> Excited</button>
+  <button type="button" data-mood="focused" data-label="Serious" class="emotion-button"><span>💎</span> Serious</button>
+  <button type="button" data-mood="playful" data-label="Playful" class="emotion-button"><span>🎮</span> Playful</button>
+</aside>
+<aside class="system-panel"><div><i></i> Online</div><div>✧ Memory Active</div><div>ϟ Adaptive Learning</div><div>☁ Secure Link</div></aside>
+<div class="mood-dock" id="moodDock" aria-label="Hologram mood controls" hidden></div>
 <div class="readout">CORE TEMP&nbsp; 32.4°<br>NEURAL LINK&nbsp; 98.7%<br>DATA STREAM&nbsp; ACTIVE</div>
 <div class="readout right">SECURE LINK<br>ENCRYPTION ON<br>UPLINK READY</div></div>
 <button class="help" id="help" aria-label="Help">?</button>
 <div class="toast" id="toast">SYSTEM READY</div>
+<div class="shyann-mark">Shyann<span>♥</span><small>PERSONAL INTELLIGENCE</small></div>
+<form class="chat-composer" id="chatForm"><button type="button" class="chat-symbol" aria-label="Open conversation">▢</button><input id="chatInput" type="text" autocomplete="off" placeholder="Talk to Shyann or type…" aria-label="Message Shyann"><button type="button" id="sendMic" class="wave-button" aria-label="Voice input">〰</button><button type="submit" class="send-button" aria-label="Send message">➤</button></form>
 <nav class="bottom" aria-label="PIE controls">
 <button class="tool" data-action="activity" aria-label="Activity"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25"/><path d="M32 10v22l18 9M32 3v5M32 56v5M3 32h5M56 32h5"/></svg></button>
 <button class="tool" data-action="share" aria-label="Share"><svg viewBox="0 0 64 64"><circle cx="17" cy="32" r="8"/><circle cx="48" cy="14" r="8"/><circle cx="48" cy="50" r="8"/><path d="m24 28 17-10M24 36l17 10"/></svg></button>
@@ -104,8 +180,18 @@ function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTime
 document.querySelectorAll('.mood-chip').forEach(b=>b.addEventListener('click',()=>{window.PIE.setMood(b.dataset.mood);document.querySelectorAll('.mood-chip').forEach(x=>x.classList.toggle('active',x===b));notify('HOLOGRAM MOOD · '+b.dataset.mood.toUpperCase())}));
 document.getElementById('mic').addEventListener('click',()=>{listening=!listening;document.getElementById('mic').classList.toggle('listening',listening);status.textContent=listening?'AUDIO INPUT · LISTENING':'NEURAL INTERFACE · STANDBY';notify(listening?'VOICE INPUT ACTIVE':'VOICE INPUT PAUSED')});
 document.querySelectorAll('.tool[data-action]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));b.classList.add('active');const a=b.dataset.action;status.textContent=a.toUpperCase()+' MODULE · READY';notify(a.toUpperCase()+' MODULE SELECTED')}));
-document.getElementById('info').addEventListener('click',()=>notify('PIE · PERSONAL INTELLIGENCE ENGINE'));
+document.getElementById('info').addEventListener('click',()=>notify('SHYANN1.2 · PERSONAL INTELLIGENCE'));
 document.getElementById('help').addEventListener('click',()=>notify('SELECT A MODULE OR ACTIVATE VOICE INPUT'));
+
+const modeNames={calm:'NORMAL',happy:'HAPPY',love:'LOVING',sad:'SAD',excited:'EXCITED',focused:'SERIOUS',playful:'PLAYFUL'};
+function syncEmotion(){const label=modeNames[window.PIE.getMood()]||'NORMAL';document.querySelectorAll('.emotion-button').forEach(b=>b.classList.toggle('active',b.dataset.mood===window.PIE.getMood()));document.getElementById('replyMode').textContent='SHYANN · '+label+' '+({NORMAL:'💜',HAPPY:'😊',LOVING:'💕',SAD:'💧',EXCITED:'⭐',SERIOUS:'💎',PLAYFUL:'🎮'}[label]||'💜')}
+window.ShyannUI={reply(text,mode){if(mode&&modeNames[mode])window.PIE.setMood(mode);document.getElementById('responseText').textContent=String(text??'');syncEmotion()},setMode(mode){if(mode&&modeNames[mode])window.PIE.setMood(mode);syncEmotion()},getMode(){return window.PIE.getMood()}};
+window.addEventListener('shyann:reply',e=>window.ShyannUI.reply(e.detail?.text,e.detail?.mode));
+document.querySelectorAll('.emotion-button').forEach(b=>b.addEventListener('click',()=>{window.PIE.setMood(b.dataset.mood);syncEmotion();notify('SHYANN MODE · '+b.dataset.label.toUpperCase())}));
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput'),message=input.value.trim();if(!message)return;window.dispatchEvent(new CustomEvent('shyann:message',{detail:{text:message,mode:window.PIE.getMood()}}));input.value='';notify('MESSAGE READY FOR SHYANN')});
+document.getElementById('sendMic').addEventListener('click',()=>document.getElementById('mic').click());
+syncEmotion();
+
 })();
 </script>
 </body></html>
