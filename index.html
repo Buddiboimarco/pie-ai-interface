@@ -134,7 +134,7 @@ body:before{background:radial-gradient(ellipse at 50% 44%,rgba(117,35,220,.25),t
 <div class="app">
 <header class="top"><div class="top-left">SHYANN SYSTEMS</div><div class="brand">Shyann1.2<small>PERSONAL INTELLIGENCE</small></div></header>
 <button class="info" id="info" aria-label="System information">i</button>
-<div class="scene"><div class="status" id="status">SHYANN · NORMAL</div><div class="portrait-frame"><img id="emotionPortrait" class="emotion-portrait" src="images/emotions/normal.png" alt="Shyann — Normal expression"><div class="portrait-placeholder" id="portraitPlaceholder"><div class="placeholder-heart">♥</div><strong>SHYANN</strong><span>Her emotion portraits will appear here</span></div></div>
+<div class="scene"><div class="status" id="status">SHYANN · NORMAL</div><div class="portrait-frame"><img id="emotionPortrait" class="emotion-portrait" src="images/emotions/normal.webp" alt="Shyann — Normal expression"><div class="portrait-placeholder" id="portraitPlaceholder"><div class="placeholder-heart">♥</div><strong>SHYANN</strong><span>Her emotion portraits will appear here</span></div></div>
 <section class="response-panel" aria-live="polite" aria-label="Shyann response">
   <div class="response-head"><span class="response-dot"></span><span>SHYANN IS SPEAKING</span><span class="response-heart">♥</span></div>
   <div class="response-copy" id="responseText">Hey, boo… 💜 I'm Shyann. Your personal intelligence is online. What's on your mind?</div>
@@ -173,16 +173,16 @@ const status=document.getElementById('status'),toast=document.getElementById('to
 const portrait=document.getElementById('emotionPortrait'),placeholder=document.getElementById('portraitPlaceholder');
 let mood='calm',listening=false;
 const moods={
- calm:{label:'Normal',file:'normal.png',emoji:'💜'},
- happy:{label:'Happy',file:'happy.png',emoji:'😊'},
- love:{label:'Loving',file:'loving.png',emoji:'💕'},
- sad:{label:'Sad',file:'sad.png',emoji:'💧'},
- excited:{label:'Excited',file:'excited.png',emoji:'⭐'},
- focused:{label:'Serious',file:'serious.png',emoji:'💎'},
- playful:{label:'Playful',file:'playful.png',emoji:'🎮'},
- confused:{label:'Confused',file:'confused.png',emoji:'🤔'},
- angry:{label:'Angry',file:'angry.png',emoji:'😠'},
- thinking:{label:'Thinking',file:'thinking.png',emoji:'💭'}
+ calm:{label:'Normal',file:'normal.webp',emoji:'💜'},
+ happy:{label:'Happy',file:'happy.webp',emoji:'😊'},
+ love:{label:'Loving',file:'loving.webp',emoji:'💕'},
+ sad:{label:'Sad',file:'sad.webp',emoji:'💧'},
+ excited:{label:'Excited',file:'excited.webp',emoji:'⭐'},
+ focused:{label:'Serious',file:'serious.webp',emoji:'💎'},
+ playful:{label:'Playful',file:'playful.webp',emoji:'🎮'},
+ confused:{label:'Confused',file:'confused.webp',emoji:'🤔'},
+ angry:{label:'Angry',file:'angry.webp',emoji:'😠'},
+ thinking:{label:'Thinking',file:'thinking.webp',emoji:'💭'}
 };
 function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>toast.classList.remove('show'),1800)}
 function syncEmotion(){
