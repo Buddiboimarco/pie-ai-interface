@@ -45,16 +45,35 @@ nav a{color:#d6c3e3;text-decoration:none;text-align:center;font-size:11px;min-wi
 <nav><a href="#"><span>⌂</span>Home</a><a href="#"><span>♧</span>Memory</a><a href="#"><span>⌘</span>Device</a><a href="#"><span>⚙</span>Settings</a></nav>
 <script>
 const c=document.getElementById('energy'),g=c.getContext('2d');let W,H,D;
-function resize(){D=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)}new ResizeObserver(resize).observe(c);resize();
-const filaments=Array.from({length:92},(_,i)=>({a:Math.random()*Math.PI*2,phase:Math.random()*Math.PI*2,speed:.08+Math.random()*.42,length:.28+Math.random()*1.05,curve:(Math.random()-.5)*1.1,width:.35+Math.random()*1.5,branch:Math.random()>.68}));
-const motes=Array.from({length:85},()=>({a:Math.random()*6.28,r:.3+Math.random()*1.2,s:.3+Math.random()*1.4,p:Math.random()*6.28}));
-function render(ms){const t=ms*.001;g.clearRect(0,0,W,H);const cx=W*.69,cy=H*.62,R=Math.min(W,H)*.145;
+function resize(){D=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)}
+new ResizeObserver(resize).observe(c);resize();
+// A compact family of delicate filaments attached to the orb's rim.
+// Their paths curl and drift; they do not form a radial cage or a repeating sequence.
+const strands=Array.from({length:19},(_,i)=>({angle:i/19*Math.PI*2+(Math.random()-.5)*.18,phase:Math.random()*Math.PI*2,speed:.11+Math.random()*.22,reach:.12+Math.random()*.34,curve:(Math.random()-.5)*.9,width:.45+Math.random()*.65,drift:Math.random()*1.8}));
+const motes=Array.from({length:24},()=>({a:Math.random()*6.28,r:.92+Math.random()*.48,s:.35+Math.random()*.75,p:Math.random()*6.28}));
+function render(ms){const t=ms*.001;g.clearRect(0,0,W,H);
+const cx=W*.69,cy=H*.61,R=Math.min(W,H)*.205;
 g.save();g.globalCompositeOperation='lighter';
-filaments.forEach((f,i)=>{const a=f.a+Math.sin(t*f.speed+f.phase)*.22+Math.sin(t*.13+f.phase)*.1,dx=Math.cos(a),dy=Math.sin(a),px=-dy,py=dx;const reach=R*(1+f.length+Math.sin(t*.34+f.phase)*.16),bend=Math.sin(t*.55+f.phase)*R*(.25+f.curve*.25);const sx=cx+dx*R*.86,sy=cy+dy*R*.86,ex=cx+dx*reach+px*bend,ey=cy+dy*reach+py*bend;const grad=g.createLinearGradient(sx,sy,ex,ey);grad.addColorStop(0,'rgba(255,205,255,.98)');grad.addColorStop(.2,'rgba(227,94,255,.88)');grad.addColorStop(.58,'rgba(153,38,255,.42)');grad.addColorStop(1,'rgba(116,30,255,0)');g.beginPath();g.moveTo(sx,sy);g.bezierCurveTo(cx+dx*R*1.35+px*bend*.15,cy+dy*R*1.35+py*bend*.15,cx+dx*reach*.65+px*bend*1.5,cy+dy*reach*.65+py*bend*1.5,ex,ey);g.strokeStyle=grad;g.lineWidth=f.width;g.shadowBlur=8+f.width*5;g.shadowColor='#c331ff';g.stroke();
-if(f.branch){g.beginPath();g.moveTo(cx+dx*reach*.52+px*bend*.7,cy+dy*reach*.52+py*bend*.7);g.quadraticCurveTo(cx+dx*reach*.85+px*(bend+R*.3),cy+dy*reach*.85+py*(bend+R*.3),cx+dx*reach*.9-px*R*.18,cy+dy*reach*.9-py*R*.18);g.strokeStyle='rgba(210,105,255,.32)';g.lineWidth=.65;g.stroke()}});
-motes.forEach(m=>{const a=m.a+t*.12*m.s,r=R*(1.05+m.r*.65+Math.sin(t*.8+m.p)*.12),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;g.beginPath();g.arc(x,y,m.s*.65,0,Math.PI*2);g.fillStyle='rgba(237,174,255,.85)';g.shadowBlur=9;g.shadowColor='#c53cff';g.fill()});
-const halo=g.createRadialGradient(cx,cy,R*.55,cx,cy,R*2.4);halo.addColorStop(0,'rgba(168,38,255,.25)');halo.addColorStop(.6,'rgba(113,25,219,.09)');halo.addColorStop(1,'rgba(55,8,95,0)');g.fillStyle=halo;g.fillRect(cx-R*2.5,cy-R*2.5,R*5,R*5);
-g.shadowBlur=40;g.shadowColor='#b329ff';const orb=g.createRadialGradient(cx-R*.25,cy-R*.25,R*.04,cx,cy,R);orb.addColorStop(0,'#3c0874');orb.addColorStop(.48,'#27004e');orb.addColorStop(.82,'#15002c');orb.addColorStop(1,'#090311');g.beginPath();g.arc(cx,cy,R*.83,0,Math.PI*2);g.fillStyle=orb;g.fill();
-g.beginPath();g.arc(cx,cy,R*.91,0,Math.PI*2);g.strokeStyle='#f2a2ff';g.lineWidth=4+Math.sin(t*1.5)*.8;g.shadowBlur=27;g.shadowColor='#d43cff';g.stroke();g.beginPath();g.arc(cx,cy,R*1.02,0,Math.PI*2);g.strokeStyle='rgba(196,99,255,.38)';g.lineWidth=1.5;g.stroke();g.restore();requestAnimationFrame(render)}
-requestAnimationFrame(render);
-</script></body></html>
+// Fine tendrils emerge from the glowing circumference and curl close to the sphere.
+strands.forEach((s,i)=>{const a=s.angle+Math.sin(t*s.speed+s.phase)*.14+Math.sin(t*.17+s.phase)*.08;
+const dx=Math.cos(a),dy=Math.sin(a),tx=-dy,ty=dx;
+const pulse=.5+.5*Math.sin(t*.31+s.phase),reach=R*(1.04+s.reach*(.35+pulse*.65));
+const curl=R*(.16+s.drift*.12)*Math.sin(t*.29+s.phase);
+const sx=cx+dx*R*.91,sy=cy+dy*R*.91;
+const c1x=sx+tx*curl+dx*R*.12,c1y=sy+ty*curl+dy*R*.12;
+const c2x=cx+dx*reach*.78+tx*(curl+R*s.curve*.35),c2y=cy+dy*reach*.78+ty*(curl+R*s.curve*.35);
+const ex=cx+dx*reach+tx*(curl+R*s.curve*.55),ey=cy+dy*reach+ty*(curl+R*s.curve*.55);
+const grad=g.createLinearGradient(sx,sy,ex,ey);grad.addColorStop(0,'rgba(255,211,255,.82)');grad.addColorStop(.32,'rgba(218,112,255,.55)');grad.addColorStop(1,'rgba(151,65,255,0)');
+g.beginPath();g.moveTo(sx,sy);g.bezierCurveTo(c1x,c1y,c2x,c2y,ex,ey);g.strokeStyle=grad;g.lineWidth=s.width;g.shadowBlur=9;g.shadowColor='#bb55ff';g.stroke();
+});
+motes.forEach(m=>{const a=m.a+Math.sin(t*.18+m.p)*.16,r=R*(m.r+Math.sin(t*.24+m.p)*.035),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;g.beginPath();g.arc(x,y,m.s*.5,0,Math.PI*2);g.fillStyle='rgba(226,174,255,.65)';g.shadowBlur=7;g.shadowColor='#c75aff';g.fill()});
+// Soft aura behind a single smooth, solid purple sphere.
+const aura=g.createRadialGradient(cx,cy,R*.55,cx,cy,R*2.05);aura.addColorStop(0,'rgba(163,61,255,.24)');aura.addColorStop(.55,'rgba(113,37,206,.09)');aura.addColorStop(1,'rgba(60,10,100,0)');
+g.fillStyle=aura;g.fillRect(cx-R*2.1,cy-R*2.1,R*4.2,R*4.2);
+const orb=g.createRadialGradient(cx-R*.3,cy-R*.34,R*.04,cx,cy,R);
+orb.addColorStop(0,'#54208b');orb.addColorStop(.34,'#351064');orb.addColorStop(.72,'#21063e');orb.addColorStop(1,'#10051f');
+g.shadowBlur=34;g.shadowColor='rgba(173,72,255,.9)';g.beginPath();g.arc(cx,cy,R*.88,0,Math.PI*2);g.fillStyle=orb;g.fill();
+// One clean violet rim, not a stack of coil-like rings.
+g.shadowBlur=23;g.shadowColor='#c45aff';g.beginPath();g.arc(cx,cy,R*.91,0,Math.PI*2);g.strokeStyle='rgba(231,174,255,.88)';g.lineWidth=2.2+Math.sin(t*.43)*.45;g.stroke();
+g.restore();requestAnimationFrame(render)}
+requestAnimationFrame(render);</script></body></html>
