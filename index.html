@@ -128,13 +128,19 @@ body:before{background:radial-gradient(ellipse at 50% 44%,rgba(117,35,220,.25),t
 .emotion-portrait[hidden],.portrait-placeholder[hidden]{display:none}
 .emotion-panel{max-height:55%;overflow:auto;scrollbar-width:thin}
 @media(max-width:600px){.portrait-frame{inset:45px 0 0}.emotion-portrait{width:72%;object-position:center bottom}.emotion-panel{max-height:52%;top:48%;width:42%}}
+
+/* Anam live avatar layer */
+.anam-video{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;display:none;z-index:3;background:transparent}
+.anam-video.is-live{display:block}
+#mic.is-live{color:#fff;background:radial-gradient(circle,#6d238f,#21002f 72%);box-shadow:0 0 30px #d17aff,inset 0 0 22px #e6baff}
+#status[data-live="true"]{color:#aaffd0;text-shadow:0 0 10px #51ff9b}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top"><div class="top-left">SHYANN SYSTEMS</div><div class="brand">Shyann1.2<small>PERSONAL INTELLIGENCE</small></div></header>
 <button class="info" id="info" aria-label="System information">i</button>
-<div class="scene"><div class="status" id="status">SHYANN · NORMAL</div><div class="portrait-frame"><img id="emotionPortrait" class="emotion-portrait" src="images/emotions/normal.webp" alt="Shyann — Normal expression"><div class="portrait-placeholder" id="portraitPlaceholder"><div class="placeholder-heart">♥</div><strong>SHYANN</strong><span>Her emotion portraits will appear here</span></div></div>
+<div class="scene"><div class="status" id="status">SHYANN · NORMAL</div><div class="portrait-frame"><img id="emotionPortrait" class="emotion-portrait" src="images/emotions/normal.webp" alt="Shyann — Normal expression"><video id="anamVideo" class="anam-video" autoplay playsinline></video><div class="portrait-placeholder" id="portraitPlaceholder"><div class="placeholder-heart">♥</div><strong>SHYANN</strong><span>Her emotion portraits will appear here</span></div></div>
 <section class="response-panel" aria-live="polite" aria-label="Shyann response">
   <div class="response-head"><span class="response-dot"></span><span>SHYANN IS SPEAKING</span><span class="response-heart">♥</span></div>
   <div class="response-copy" id="responseText">Hey, boo… 💜 I'm Shyann. Your personal intelligence is online. What's on your mind?</div>
@@ -211,11 +217,7 @@ window.addEventListener('shyann:reply',event=>window.ShyannUI.reply(event.detail
 document.querySelectorAll('.emotion-button').forEach(button=>button.addEventListener('click',()=>{
  window.PIE.setMood(button.dataset.mood);notify('SHYANN MODE · '+button.dataset.label.toUpperCase());
 }));
-document.getElementById('mic').addEventListener('click',()=>{
- listening=!listening;document.getElementById('mic').classList.toggle('listening',listening);
- status.textContent=listening?'VOICE INPUT · LISTENING':'SHYANN · '+moods[mood].label.toUpperCase();
- notify(listening?'VOICE INPUT ACTIVE':'VOICE INPUT PAUSED');
-});
+// The center microphone button is wired to the live Anam session below.
 document.querySelectorAll('.tool[data-action]').forEach(button=>button.addEventListener('click',()=>{
  document.querySelectorAll('.tool').forEach(item=>item.classList.remove('active'));button.classList.add('active');
  status.textContent=button.dataset.action.toUpperCase()+' MODULE · READY';notify(button.dataset.action.toUpperCase()+' MODULE SELECTED');
@@ -230,4 +232,91 @@ document.getElementById('sendMic').addEventListener('click',()=>document.getElem
 syncEmotion();
 })();
 </script>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@anam-ai/js-sdk@latest";
+
+const API_URL = "https://shyann12-anam-api.onrender.com/api/session-token";
+const button = document.getElementById("mic");
+const video = document.getElementById("anamVideo");
+const portrait = document.getElementById("emotionPortrait");
+const status = document.getElementById("status");
+const toast = document.getElementById("toast");
+let anamClient = null;
+let connecting = false;
+
+function showMessage(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showMessage.timer);
+  showMessage.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function setLiveState(isLive) {
+  button.classList.toggle("is-live", isLive);
+  button.classList.toggle("listening", isLive);
+  button.setAttribute("aria-label", isLive ? "Stop live Shyann" : "Start live Shyann");
+  status.dataset.live = String(isLive);
+  if (isLive) {
+    status.textContent = "SHYANN · LIVE";
+    video.classList.add("is-live");
+    portrait.style.opacity = "0";
+    showMessage("SHYANN IS LIVE · YOU CAN SPEAK NOW");
+  } else {
+    status.textContent = "SHYANN · " + (window.PIE?.getMood?.() || "calm").toUpperCase();
+    video.classList.remove("is-live");
+    video.srcObject = null;
+    portrait.style.opacity = "1";
+    showMessage("LIVE SESSION ENDED");
+  }
+}
+
+async function startLive() {
+  if (connecting || anamClient) return;
+  connecting = true;
+  button.disabled = true;
+  status.textContent = "SHYANN · WAKING UP";
+  showMessage("CONNECTING TO SHYANN…");
+  try {
+    const response = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" } });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok || !body.sessionToken) {
+      throw new Error(body.error || "Could not create an avatar session.");
+    }
+    anamClient = createClient(body.sessionToken);
+    await anamClient.streamToVideoElement("anamVideo");
+    setLiveState(true);
+  } catch (error) {
+    console.error("Anam session failed:", error);
+    if (anamClient) {
+      try { await anamClient.stopStreaming(); } catch {}
+      anamClient = null;
+    }
+    status.textContent = "SHYANN · CONNECTION FAILED";
+    showMessage(error.message || "Could not connect. Check the avatar service.");
+  } finally {
+    connecting = false;
+    button.disabled = false;
+  }
+}
+
+async function stopLive() {
+  if (!anamClient) return;
+  button.disabled = true;
+  try { await anamClient.stopStreaming(); } catch (error) { console.warn("Anam stop warning:", error); }
+  anamClient = null;
+  setLiveState(false);
+  button.disabled = false;
+}
+
+button.addEventListener("click", () => {
+  if (anamClient) stopLive();
+  else startLive();
+});
+
+window.addEventListener("pagehide", () => {
+  if (anamClient) anamClient.stopStreaming();
+});
+</script>
+
 </body></html>
