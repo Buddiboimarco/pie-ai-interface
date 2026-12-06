@@ -1,0 +1,12 @@
+{
+  "name": "shyann12-anam-session-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Server-side Anam session-token service for Shyann1.2",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
